@@ -38,6 +38,9 @@ class WordsPublisher(Node):
         text = String()
         text.data = self.mystt(fs, msg.data)
         self.get_logger().info('I heard: "%s"' % text.data)
+        # Skip empty results (noise with no words) so we only publish real speech
+        if text.data.strip() == "":
+            return
         self.publisher_.publish(text)
 
     def mystt(self,fs, audio):

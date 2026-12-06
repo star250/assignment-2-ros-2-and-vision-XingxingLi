@@ -15,7 +15,9 @@ from rclpy.node import Node
 from std_msgs.msg import String
 
 
-THRESHOLD = 500
+# Loudness a sound chunk must reach to count as speech.
+# Raised from 500 to 2000 because the laptop mic picks up background noise above 500.
+THRESHOLD = 2000
 CHUNK_SIZE = 1024
 FORMAT = pyaudio.paInt16
 
