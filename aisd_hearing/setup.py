@@ -15,8 +15,8 @@ setup(
     zip_safe=True,
     maintainer='aisd',
     maintainer_email='li001005@algonquinlive.com',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='Records speech, transcribes it with Whisper, and asks the speak service to say it back',
+    license='none',
     extras_require={
         'test': [
             'pytest',
@@ -24,6 +24,9 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'recording_publisher = aisd_hearing.recording_publisher:main',
+            'words_publisher = aisd_hearing.words_publisher:main',
+            'speak_client = aisd_hearing.speak_client:main',
         ],
     },
 )

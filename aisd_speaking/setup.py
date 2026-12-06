@@ -15,8 +15,8 @@ setup(
     zip_safe=True,
     maintainer='aisd',
     maintainer_email='li001005@algonquinlive.com',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='Speak service: turns text into speech with gTTS',
+    license='none',
     extras_require={
         'test': [
             'pytest',
@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'speak = aisd_speaking.speak:main',
         ],
     },
 )
