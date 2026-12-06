@@ -26,6 +26,9 @@ class SpeakService(Node):
             f.seek(0)
             # Decode the MP3 into an audio segment pydub can play
             song = AudioSegment.from_file(f, format="mp3")
+            # gTTS gives 24 kHz audio, but this laptop's sound card only accepts 44.1/48 kHz,
+            # so convert it to 48 kHz first (otherwise PyAudio fails: "Invalid sample rate")
+            song = song.set_frame_rate(48000)
             # Play it through the speakers (blocks until playback ends)
             play(song)
             # Tell the client the words were spoken
