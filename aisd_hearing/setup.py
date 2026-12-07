@@ -27,6 +27,7 @@ setup(
             'recording_publisher = aisd_hearing.recording_publisher:main',
             'words_publisher = aisd_hearing.words_publisher:main',
             'speak_client = aisd_hearing.speak_client:main',
+            'answer_publisher = aisd_hearing.answer_publisher:main',
         ],
     },
 )
